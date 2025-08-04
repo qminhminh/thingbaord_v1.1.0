@@ -128,7 +128,7 @@ class TbContext implements PopEntry {
 
   final ValueNotifier<bool> canPopNotifier = ValueNotifier<bool>(false);
 
-  PopInvokedCallback get onPopInvoked => onPopInvokedImpl;
+  PopInvokedCallback get onPopInvokedCallback => onPopInvokedImpl;
 
   GlobalKey<ScaffoldMessengerState> messengerKey =
       GlobalKey<ScaffoldMessengerState>();
@@ -595,6 +595,16 @@ class TbContext implements PopEntry {
       return await _mainDashboardHolder!.dashboardGoBack();
     }
     return true;
+  }
+
+  @override
+  void onPopInvoked(bool didPop) async {
+    onPopInvokedImpl(didPop);
+  }
+
+  @override
+  void onPopInvokedWithResult(bool didPop, Object? result) async {
+    onPopInvokedImpl(didPop);
   }
 
   void onPopInvokedImpl(bool didPop) async {
